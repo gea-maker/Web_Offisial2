@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebPro V6 Full - Jasa Website Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins;
+        }
+
+        body {
+            background: #f8f9fc;
+            transition: 0.4s;
+            color: #111;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 12px;
+        }
+
+        /* LOADER */
+        #loader {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid #ddd;
+            border-top: 6px solid #9333ea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #9333ea;
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            color: #111;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #9333ea;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 4px 0;
+        }
+
+        #darkToggle {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #darkToggle:hover {
+            transform: scale(1.2);
+        }
+
+        /* HERO */
+        .hero {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #9333ea55, #2563eb22);
+            z-index: 0;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn {
+            padding: 16px 36px;
+            background: linear-gradient(90deg, #9333ea, #2563eb);
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.4s;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        /* STATS */
+        .stats {
+            padding: 80px 8%;
+            background: #f1f5f9;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            text-align: center;
+            gap: 20px;
+        }
+
+        .stats h2 {
+            font-size: 50px;
+            color: #9333ea;
+        }
+
+        /* BENEFITS */
+        .benefits {
+            padding: 100px 8%;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .grid div {
+            background: #f1f5f9;
+            padding: 30px;
+            border-radius: 20px;
+            transition: 0.5s;
+            transform-style: preserve-3d;
+        }
+
+        .grid div:hover {
+            transform: rotateY(5deg) scale(1.05);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        /* PORTFOLIO SLIDER */
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .slide-card {
+            min-width: 250px;
+            margin: 0 15px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            transition: 0.4s;
+            transform-style: preserve-3d;
+        }
+
+        .slide-card img {
+            width: 100%;
+            border-radius: 15px;
+            transition: 0.4s;
+        }
+
+        .slide-card:hover {
+            transform: scale(1.05) rotateY(5deg);
+        }
+
+        .prev,
+        .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(147, 51, 234, 0.8);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .prev:hover,
+        .next:hover {
+            background: #9333ea;
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+        /* TESTIMONIAL */
+        .testimonials {
+            background: #f1f5f9;
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .testimonial-card {
+            background: white;
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 35px;
+            border-radius: 20px;
+            display: none;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            transition: 0.6s;
+        }
+
+        /* PRICING */
+        .price-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            transition: 0.5s;
+        }
+
+        .price-card h4 {
+            color: #9333ea;
+            margin: 15px 0;
+        }
+
+        .popular {
+            border: 3px solid #9333ea;
+        }
+
+        .pricing {
+            padding: 100px 8%;
+        }
+
+        /* FAQ */
+        .faq-item {
+            max-width: 700px;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: left;
+            transition: 0.4s;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, #9333ea, #2563eb);
+            color: white;
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .cta .btn {
+            margin-top: 25px;
+            display: inline-block;
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 15px #fff
+            }
+
+            100% {
+                box-shadow: 0 0 35px #fff
+            }
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        /* WHATSAPP */
+        .whatsapp {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+        }
+
+        .whatsapp img {
+            width: 60px;
+        }
+
+        /* DARK MODE */
+        .dark {
+            background: #111;
+            color: white;
+        }
+
+        .dark section {
+            background: #111;
+        }
+
+        .dark .price-card {
+            background: #222;
+        }
+
+        /* MEDIA */
+        @media(max-width:768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: white;
+                position: absolute;
+                top: 70px;
+                right: 8%;
+                padding: 20px;
+                border-radius: 10px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                margin: 10px 0;
+            }
+
+            .slide-card {
+                min-width: 200px;
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">WebPro</div>
+        <button id="darkToggle">🌙</button>
+        <div class="menu-toggle" id="menu-toggle"><span></span><span></span><span></span></div>
+        <div class="nav-links" id="nav-links">
+            <a href="#portfolio">Portfolio</a>
+            <a href="#pricing">Harga</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Kontak</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="hero-content" data-aos="fade-up">
+            <h1>Website Premium Untuk Bisnis Anda</h1>
+            <p>Kami membuat website interaktif dan modern untuk meningkatkan branding & penjualan.</p>
+            <a href="#pricing" class="btn">Lihat Paket</a>
+        </div>
+    </header>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div>
+                <h2 class="counter">150</h2>
+                <p>Website Dibuat</p>
+            </div>
+            <div>
+                <h2 class="counter">120</h2>
+                <p>Klien Puas</p>
+            </div>
+            <div>
+                <h2 class="counter">7</h2>
+                <p>Tahun Pengalaman</p>
+            </div>
+            <div>
+                <h2 class="counter">24</h2>
+                <p>Support Jam</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="benefits">
+        <h2 data-aos="fade-up">Kenapa Bisnis Anda Butuh Website Premium?</h2>
+        <div class="grid">
+            <div data-aos="fade-up">
+                <h3>🌐 Online 24 Jam</h3>
+                <p>Pelanggan dapat menemukan bisnis Anda kapan saja.</p>
+            </div>
+            <div data-aos="fade-up">
+                <h3>📈 Meningkatkan Penjualan</h3>
+                <p>Website meningkatkan kepercayaan pelanggan.</p>
+            </div>
+            <div data-aos="fade-up">
+                <h3>🏆 Profesional</h3>
+                <p>Bisnis terlihat lebih terpercaya dengan desain premium.</p>
+            </div>
+            <div data-aos="fade-up">
+                <h3>📱 Mobile Friendly</h3>
+                <p>Website dapat dibuka di semua perangkat.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SLIDER -->
+    <section class="portfolio" id="portfolio">
+        <h2>Portfolio Website</h2>
+        <div class="slider-container">
+            <button class="prev">&#10094;</button>
+            <div class="slider-track">
+                <div class="slide-card"><img src="project1.jpg" alt="Project 1">
+                    <h3>Website Toko Online</h3>
+                </div>
+                <div class="slide-card"><img src="project2.jpg" alt="Project 2">
+                    <h3>Website Company Profile</h3>
+                </div>
+                <div class="slide-card"><img src="project3.jpg" alt="Project 3">
+                    <h3>Landing Page Produk</h3>
+                </div>
+                <div class="slide-card"><img src="project4.jpg" alt="Project 4">
+                    <h3>Website Cafe & Restaurant</h3>
+                </div>
+                <div class="slide-card"><img src="project5.jpg" alt="Project 5">
+                    <h3>Website Portfolio Photographer</h3>
+                </div>
+                <div class="slide-card"><img src="project6.jpg" alt="Project 6">
+                    <h3>Website Kursus Online</h3>
+                </div>
+            </div>
+            <button class="next">&#10095;</button>
+        </div>
+    </section>
+
+    <!-- TESTIMONIAL -->
+    <section class="testimonials">
+        <h2>Apa Kata Klien Kami</h2>
+        <div class="testimonial-card">
+            <p>"Website terlihat premium & interaktif, pelanggan puas!"</p><span>- Pak Budi</span>
+        </div>
+        <div class="testimonial-card">
+            <p>"Hasil cepat dan desain modern sesuai keinginan."</p><span>- Ibu Sari</span>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing" id="pricing">
+        <h2 data-aos="fade-up">Pilih Paket Website Anda</h2>
+        <div class="grid">
+            <div class="price-card">
+                <h3>Basic</h3>
+                <h4>Rp 1.500.000</h4>
+                <ul>
+                    <li>✔ 1 Halaman Landing Page</li>
+                    <li>✔ Responsif</li>
+                    <li>✔ 2x Revisi</li>
+                    <li>✔ Integrasi WhatsApp</li>
+                </ul><a href="https://wa.me/6282171626328" class="btn">Pesan Sekarang</a>
+            </div>
+            <div class="price-card popular">
+                <h3>Pro</h3>
+                <h4>Rp 3.000.000</h4>
+                <ul>
+                    <li>✔ Hingga 5 Halaman</li>
+                    <li>✔ Desain Premium</li>
+                    <li>✔ SEO Basic</li>
+                    <li>✔ 3x Revisi</li>
+                </ul><a href="https://wa.me/6282171626328" class="btn">Pesan Sekarang</a>
+            </div>
+            <div class="price-card">
+                <h3>Premium</h3>
+                <h4>Rp 6.000.000</h4>
+                <ul>
+                    <li>✔ Unlimited Halaman</li>
+                    <li>✔ Custom Design</li>
+                    <li>✔ SEO Advanced</li>
+                    <li>✔ Support 1 Bulan</li>
+                </ul><a href="https://wa.me/6282171626328" class="btn">Pesan Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <h2>Pertanyaan Yang Sering Ditanyakan</h2>
+        <div class="faq-item">
+            <h3>Berapa lama pembuatan website?</h3>
+            <p>Biasanya 3-7 hari tergantung kompleksitas.</p>
+        </div>
+        <div class="faq-item">
+            <h3>Apakah website responsive?</h3>
+            <p>Ya, semua website bisa dibuka di HP, tablet, dan desktop.</p>
+        </div>
+        <div class="faq-item">
+            <h3>Apakah bisa request desain?</h3>
+            <p>Tentu, kami bisa menyesuaikan desain sesuai branding.</p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>Siap Membuat Website Premium?</h2>
+        <p>Konsultasi GRATIS sekarang.</p>
+        <a href="https://wa.me/6282171626328?text=Halo%20saya%20ingin%20konsultasi%20website" class="btn">Konsultasi
+            Gratis</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <p>Kontak: +62 821 7162 6328</p>
+        <p>© 2026 WebPro</p>
+    </footer>
+
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/6282171626328" class="whatsapp"><img
+            src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"></a>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200 });
+
+        /* LOADER */
+        window.addEventListener("load", () => { document.getElementById("loader").style.display = "none"; });
+
+        /* DARK MODE */
+        document.getElementById("darkToggle").onclick = () => { document.body.classList.toggle("dark"); }
+
+        /* TESTIMONIAL SLIDER */
+        let tIndex = 0;
+        function testimonialSlider() { const cards = document.querySelectorAll(".testimonial-card"); cards.forEach(c => c.style.display = "none"); tIndex++; if (tIndex > cards.length) { tIndex = 1 } cards[tIndex - 1].style.display = "block"; setTimeout(testimonialSlider, 4000); }
+        testimonialSlider();
+
+        /* COUNTER */
+        document.querySelectorAll(".counter").forEach(c => { let start = 0, end = parseInt(c.innerText); const update = () => { start++; c.innerText = start; if (start < end) { setTimeout(update, 20) } }; update(); });
+
+        /* PORTFOLIO SLIDER */
+        const track = document.querySelector(".slider-track");
+        const slides = Array.from(track.children);
+        const nextBtn = document.querySelector(".next");
+        const prevBtn = document.querySelector(".prev");
+        let slideWidth = slides[0].getBoundingClientRect().width + 30;
+        let currentIndex = 0;
+        function updateSlider() { track.style.transform = `translateX(-${currentIndex * slideWidth}px)`; }
+        nextBtn.addEventListener("click", () => { currentIndex++; if (currentIndex > slides.length - 3) currentIndex = 0; updateSlider(); });
+        prevBtn.addEventListener("click", () => { currentIndex--; if (currentIndex < 0) currentIndex = slides.length - 3; updateSlider(); });
+        setInterval(() => { currentIndex++; if (currentIndex > slides.length - 3) currentIndex = 0; updateSlider(); }, 4000);
+
+        /* NAVBAR MOBILE */
+        const toggle = document.getElementById("menu-toggle");
+        const nav = document.getElementById("nav-links");
+        toggle.onclick = () => { nav.classList.toggle("active"); }
+
+        /* PARTICLES */
+        particlesJS("particles-js", { particles: { number: { value: 60 }, size: { value: 3 }, move: { speed: 2 }, line_linked: { enable: true, color: "#9333ea" } }, interactivity: { events: { onhover: { enable: true, mode: "repulse" } } } });
+    </script>
+</body>
+
+</html>
